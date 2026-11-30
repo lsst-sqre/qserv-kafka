@@ -138,15 +138,21 @@ class RateLimitService:
         RateLimitError
             Raised if there was a failure contacting the rate limiting
             backend.
+
+        Notes
+        -----
+        Currently, things are very badly named here. The quota is enforced on
+        bytes processed, even though it's named for bytes billed. This needs
+        to be cleaned up later.
         """
         await self._concurrent.end_query(username)
-        if not status or not status.bytes_billed:
+        if not status or not status.bytes_processed:
             return
         quota = await self._gafaelfawr.get_user_quota(username)
         if not quota or quota.bytes_billed is None:
             return
         maximum = quota.bytes_billed
-        used = status.bytes_billed
+        used = status.bytes_processed
         try:
             await self._rate_limit.update_daily(username, maximum, used)
         except RateLimitError as e:

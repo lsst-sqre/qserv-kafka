@@ -1,8 +1,8 @@
 {
   "backend_type": "BigQuery",
   "byte_progress": {
-    "bytesBilled": 9000,
-    "bytesProcessed": 2000000,
+    "bytesBilled": 1000,
+    "bytesProcessed": 9000,
     "cached": false
   },
   "error": null,

@@ -79,6 +79,11 @@ class QueryStatusBase(BaseModel, ABC):
         return None
 
     @property
+    def bytes_processed(self) -> int | None:
+        """Bytes processed by this query, if available."""
+        return None
+
+    @property
     @abstractmethod
     def progress(self) -> ProgressMetrics | None:
         """Backend-specific progress."""
@@ -220,6 +225,14 @@ class BigQueryQueryStatus(QueryStatusBase):
     @property
     def bytes_billed(self) -> int | None:
         return self.byte_progress.bytes_billed if self.byte_progress else None
+
+    @override
+    @property
+    def bytes_processed(self) -> int | None:
+        if self.byte_progress:
+            return self.byte_progress.bytes_processed
+        else:
+            return None
 
     @override
     @property
