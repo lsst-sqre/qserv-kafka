@@ -8,8 +8,8 @@
   "queryInfo": {
     "endTime": "<ANY>",
     "progress": {
-      "bytesBilled": 9000,
-      "bytesProcessed": 2000000
+      "bytesBilled": 1000,
+      "bytesProcessed": 9000
     },
     "startTime": "<ANY>"
   },
