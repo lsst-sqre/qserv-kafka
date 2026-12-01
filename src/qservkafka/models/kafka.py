@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Annotated, Any, Literal, Self, override
 
-import humanize
+from humanize import naturalsize
 from pydantic import (
     BaseModel,
     BeforeValidator,
@@ -701,7 +701,7 @@ class JobError(BaseModel):
             if status.quota.bytes_billed is None:
                 msg = "Bytes billed quota exceeded but no associated quota"
                 raise ValueError(msg)
-            quota = humanize.naturalsize(status.quota.bytes_billed)
+            quota = naturalsize(status.quota.bytes_billed, binary=True)
             reset = status.bytes_billed_reset.replace(microsecond=0)
             reset_str = format_datetime_for_logging(reset)
             error = (
