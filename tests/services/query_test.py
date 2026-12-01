@@ -549,7 +549,7 @@ async def test_bytes_billed_quota(
     quota = GafaelfawrQuota(
         tap={
             config.tap_service: GafaelfawrTapQuota(
-                bytes_billed=10000, concurrent=2
+                bytes_billed=10240, concurrent=2
             )
         }
     )
