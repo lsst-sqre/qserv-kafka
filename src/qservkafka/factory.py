@@ -86,7 +86,7 @@ class ProcessContext(metaclass=ABCMeta):
     """Kafka publisher for the status topic, built from the Kafka broker."""
 
     limiter: FixedWindowRateLimiter | None
-    """Rate limiter for bytes billed quotas."""
+    """Rate limiter for quota on the size of scanned data."""
 
     slack_client: SlackWebhookClient | None
     """Client for sending Slack error notifications."""
@@ -636,7 +636,7 @@ class Factory(metaclass=ABCMeta):
         RateLimitStore
             Storage for rate limit information.
         """
-        return RateLimitStorage("bytes_billed", self._context.limiter)
+        return RateLimitStorage("bytes_processed", self._context.limiter)
 
     def create_status_publisher(self) -> StatusPublisher:
         """Create a query status publisher.

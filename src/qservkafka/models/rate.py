@@ -31,10 +31,10 @@ class RateLimitStatus:
     running: int
     """Number of running queries."""
 
-    bytes_billed_reset: datetime | None = None
-    """Time when the user's bytes billed quota resets, if known.
+    bytes_processed_reset: datetime | None = None
+    """Time when the user's bytes processed quota resets, if known.
 
-    If this is set, the request was rejected due to exceeded bytes billed
+    If this is set, the request was rejected due to exceeded bytes processed
     quota. If not, it was rejected due to the number of running queries.
     Replace this with an enum if more quota cases are added in the future.
     """
@@ -45,9 +45,8 @@ class RateLimitStatus:
     def to_logging_context(self) -> dict[str, Any]:
         """Convert relevant information to a dictionary for logging."""
         result: dict[str, Any] = {"running": self.running}
-        if self.bytes_billed_reset:
-            quota_reset = format_datetime_for_logging(self.bytes_billed_reset)
-            result["quota_reset"] = quota_reset
+        if reset_time := self.bytes_processed_reset:
+            result["quota_reset"] = format_datetime_for_logging(reset_time)
         if self.quota:
             result["quota"] = self.quota.to_logging_context()
         return result

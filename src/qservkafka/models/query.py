@@ -74,11 +74,6 @@ class QueryStatusBase(BaseModel, ABC):
     ] = False
 
     @property
-    def bytes_billed(self) -> int | None:
-        """Bytes billed by this query, if available."""
-        return None
-
-    @property
     def bytes_processed(self) -> int | None:
         """Bytes processed by this query, if available."""
         return None
@@ -220,11 +215,6 @@ class BigQueryQueryStatus(QueryStatusBase):
         ByteProgress | None,
         Field(title="Byte-based progress"),
     ] = None
-
-    @override
-    @property
-    def bytes_billed(self) -> int | None:
-        return self.byte_progress.bytes_billed if self.byte_progress else None
 
     @override
     @property

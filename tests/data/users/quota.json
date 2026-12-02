@@ -1,0 +1,12 @@
+{
+  "api": {},
+  "disk": {},
+  "notebook": null,
+  "tap": {
+    "qserv": {
+      "bytes_billed": null,
+      "bytes_processed": 10240,
+      "concurrent": 2
+    }
+  }
+}
