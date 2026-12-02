@@ -7,12 +7,20 @@ Find changes for the upcoming release in the project's [changelog.d directory](h
 
 <!-- scriv-insert-here -->
 
+<a id='changelog-8.0.2'></a>
+## 8.0.2 (2026-12-02)
+
+### Bug fixes
+
+- Enforce a quota on bytes processed for BigQuery queries instead of bytes billed. This is not subject to the vagaries of Google billing agreements and therefore is more predictable and controllable by the end user.
+- Fix a regression introduced in 8.0.0 that omitted most of the details of a query when logging the start of the query.
+
 <a id='changelog-8.0.1'></a>
 ## 8.0.1 (2026-11-12)
 
 ### Bug fixes
 
-- Route small results of queries that finish after the initial status check to the fast workers.
+- Route result processing of queries that finish after the initial status check but are still under `arq_fast_max_result_cells` in size to the fast workers.
 
 <a id='changelog-8.0.0'></a>
 ## 8.0.0 (2026-10-23)
