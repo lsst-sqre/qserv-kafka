@@ -244,10 +244,8 @@ class QueryService:
             await self._status.publish_quota_exceeded(job, rate_status)
             return
 
-        # Set up the logger.
-        logger = self._logger.bind(**rate_status.to_logging_context())
-
         # Start the query.
+        logger = logger.bind(**rate_status.to_logging_context())
         try:
             started_query = await self._start_query_internal(query, logger)
         except QueryError as e:
