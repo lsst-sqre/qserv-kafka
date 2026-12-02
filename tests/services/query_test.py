@@ -11,7 +11,6 @@ import respx
 from pydantic import SecretStr
 from rubin.gafaelfawr import (
     GafaelfawrQuota,
-    GafaelfawrTapQuota,
     GafaelfawrUserInfo,
     MockGafaelfawr,
 )
@@ -536,23 +535,17 @@ async def test_upload_dependent(
 
 
 @pytest.mark.asyncio
-async def test_bytes_billed_quota(
+async def test_bytes_processed_quota(
     *,
     data: QservKafkaData,
     factory_bigquery: Factory,
     mock_gafaelfawr: MockGafaelfawr,
     respx_mock: respx.Router,
 ) -> None:
-    """Test handling of bytes billed quota."""
+    """Test handling of bytes processed quota."""
     job = data.read_pydantic(JobRun, "jobs/data")
     bigquery_status = data.read_pydantic(BigQueryQueryStatus, "bigquery/data")
-    quota = GafaelfawrQuota(
-        tap={
-            config.tap_service: GafaelfawrTapQuota(
-                bytes_billed=10240, concurrent=2
-            )
-        }
-    )
+    quota = data.read_pydantic(GafaelfawrQuota, "users/quota")
     user_info = GafaelfawrUserInfo(username=job.owner, quota=quota)
     mock_gafaelfawr.set_user_info(job.owner, user_info)
 

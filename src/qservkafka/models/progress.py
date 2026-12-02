@@ -113,15 +113,6 @@ class ByteProgress(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True, serialize_by_alias=True)
 
-    bytes_processed: Annotated[
-        int,
-        Field(
-            title="Bytes processed",
-            description="Bytes scanned during query execution",
-            alias="bytesProcessed",
-        ),
-    ]
-
     bytes_billed: Annotated[
         int | None,
         Field(
@@ -130,6 +121,15 @@ class ByteProgress(BaseModel):
             alias="bytesBilled",
         ),
     ] = None
+
+    bytes_processed: Annotated[
+        int,
+        Field(
+            title="Bytes processed",
+            description="Bytes scanned during query execution",
+            alias="bytesProcessed",
+        ),
+    ]
 
     cached: Annotated[
         bool,

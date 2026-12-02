@@ -19,8 +19,8 @@ __all__ = ["RateLimitService"]
 class RateLimitService:
     """Storage for tracking rate limits.
 
-    Currently, there are two supported rate limits: one on bytes billed, and
-    one on concurrent queries. This service handles both via methods for
+    Currently, there are two supported rate limits: one on bytes processed,
+    and one on concurrent queries. This service handles both via methods for
     starting a new query, which returns rate limit information including
     whether the query is allowed, and ending a query.
 
@@ -92,21 +92,21 @@ class RateLimitService:
             running = await self._concurrent.start_query(username)
             return RateLimitStatus(allowed=True, running=running)
 
-        # Check any bytes billed quota. We don't know in advance how many
-        # bytes the query will bill, so we test the quota assuming it will
-        # bill one byte. When the query is complete, we will deduct the actual
-        # cost. A user can therefore always exceed their quota with queries
-        # started before one that puts them over quota finishes, but then
-        # subsequent queries will be rejected.
-        if quota.bytes_billed is not None:
-            limit = quota.bytes_billed
+        # Check any bytes processed quota. We don't know in advance how many
+        # bytes the query will process, so we test if any quota is remaining.
+        # When the query is complete, we will deduct the actual amount of data
+        # processed. A user can therefore always exceed their quota with
+        # queries started before one that puts them over quota finishes, but
+        # then subsequent queries will be rejected.
+        if quota.bytes_processed is not None:
+            limit = quota.bytes_processed
             status = await self._rate_limit.get_daily(username, limit)
             if status and status.remaining < 1:
                 running = await self._concurrent.count(username)
                 return RateLimitStatus(
                     allowed=False,
                     running=running,
-                    bytes_billed_reset=status.reset_time,
+                    bytes_processed_reset=status.reset_time,
                     quota=quota,
                 )
 
@@ -138,20 +138,14 @@ class RateLimitService:
         RateLimitError
             Raised if there was a failure contacting the rate limiting
             backend.
-
-        Notes
-        -----
-        Currently, things are very badly named here. The quota is enforced on
-        bytes processed, even though it's named for bytes billed. This needs
-        to be cleaned up later.
         """
         await self._concurrent.end_query(username)
         if not status or not status.bytes_processed:
             return
         quota = await self._gafaelfawr.get_user_quota(username)
-        if not quota or quota.bytes_billed is None:
+        if not quota or quota.bytes_processed is None:
             return
-        maximum = quota.bytes_billed
+        maximum = quota.bytes_processed
         used = status.bytes_processed
         try:
             await self._rate_limit.update_daily(username, maximum, used)

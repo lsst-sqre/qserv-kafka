@@ -150,10 +150,10 @@ class ConcurrentQueryStorage:
 class RateLimitStorage:
     """Storage for tracking dynamic rate limits.
 
-    Currently, the only supported limit is a quota on bytes billed. Since the
-    bytes billed for a query is only known after the query completes, this is
-    handled by allowing a query if there is any remaining quota and then
-    incrementing the amount used when the query completes.
+    Currently, the only supported limit is a quota on bytes processed. Since
+    the bytes processed for a query is only known after the query completes,
+    this is handled by allowing a query if there is any remaining quota and
+    then incrementing the amount used when the query completes.
 
     Parameters
     ----------

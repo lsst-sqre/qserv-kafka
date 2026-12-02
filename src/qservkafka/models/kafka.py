@@ -683,7 +683,7 @@ class JobError(BaseModel):
 
     @classmethod
     def for_quota_exceeded(cls, status: RateLimitStatus) -> Self:
-        """Generate an error object for a bytes billed exceeded error.
+        """Generate an error object for a quota exceeded error on data size.
 
         Parameters
         ----------
@@ -697,15 +697,15 @@ class JobError(BaseModel):
         """
         if not status.quota:
             raise ValueError("Quota exceeded but no associated quota")
-        if status.bytes_billed_reset:
-            if status.quota.bytes_billed is None:
-                msg = "Bytes billed quota exceeded but no associated quota"
+        if status.bytes_processed_reset:
+            if status.quota.bytes_processed is None:
+                msg = "Data scanned quota exceeded but no associated quota"
                 raise ValueError(msg)
-            quota = naturalsize(status.quota.bytes_billed, binary=True)
-            reset = status.bytes_billed_reset.replace(microsecond=0)
+            quota = naturalsize(status.quota.bytes_processed, binary=True)
+            reset = status.bytes_processed_reset.replace(microsecond=0)
             reset_str = format_datetime_for_logging(reset)
             error = (
-                f"Maximum number of billed bytes ({quota}) reached within a"
+                f"Maximum amount of data scanned ({quota}) reached within a"
                 f" 24 hour period; retry your query after {reset_str} UTC"
             )
         else:

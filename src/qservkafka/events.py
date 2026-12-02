@@ -243,21 +243,18 @@ class BigQuerySuccessEvent(QuerySuccessEvent):
         ),
     )
 
+    bigquery_bytes_processed: int | None = Field(
+        None,
+        title="Bytes processed by BigQuery",
+        description="Bytes scanned by BigQuery to execute the query",
+    )
+
     bigquery_elapsed: timedelta = Field(
         ...,
         title="BigQuery processing time",
         description="How long it took for BigQuery to process the query",
         validation_alias=AliasChoices(
             "bigquery_elapsed", "backend_reported_elapsed"
-        ),
-    )
-
-    bigquery_bytes_processed: int | None = Field(
-        None,
-        title="Bytes processed by BigQuery",
-        description=(
-            "Bytes scanned by BigQuery to execute the query, used as the"
-            " basis for billing."
         ),
     )
 
@@ -281,12 +278,12 @@ class BigQuerySuccessEvent(QuerySuccessEvent):
     @override
     def to_logging_context(self) -> dict[str, Any]:
         result = super().to_logging_context()
-        result["bigquery_elapsed"] = self._to_seconds(self.bigquery_elapsed)
-        if self.bigquery_bytes_processed is not None:
-            result["bigquery_bytes_processed"] = self.bigquery_bytes_processed
-        result["bigquery_size"] = self.bigquery_size
         if self.bigquery_bytes_billed is not None:
             result["bigquery_bytes_billed"] = self.bigquery_bytes_billed
+        if self.bigquery_bytes_processed is not None:
+            result["bigquery_bytes_processed"] = self.bigquery_bytes_processed
+        result["bigquery_elapsed"] = self._to_seconds(self.bigquery_elapsed)
+        result["bigquery_size"] = self.bigquery_size
         return result
 
 

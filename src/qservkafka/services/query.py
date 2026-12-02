@@ -295,8 +295,8 @@ class QueryService:
             case AsyncQueryPhase.FAILED:
                 await self._status.publish_failed(query)
 
-        # If the query was still executing, the code above returned early, so
-        # the query completed in some fashion and can be cleaned up.
+        # Still-executing queries do not reach this code, so the query
+        # completed in some fashion and can now be cleaned up.
         await self._rate_limit.end_query(query.job.owner, query.status)
         await self._arq_fast.enqueue("cleanup_query", query)
 

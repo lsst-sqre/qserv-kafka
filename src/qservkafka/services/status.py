@@ -213,8 +213,8 @@ class StatusPublisher:
         logger = self._logger.bind(
             **status.to_logging_context(), **job.to_logging_context()
         )
-        if status.bytes_billed_reset:
-            logger.info("Query rejected due to bytes billed quota")
+        if status.bytes_processed_reset:
+            logger.info("Query rejected due to bytes processed quota")
         else:
             logger.info("Query rejected due to concurrent query quota")
         error = JobError.for_quota_exceeded(status)
