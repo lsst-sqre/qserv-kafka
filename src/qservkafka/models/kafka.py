@@ -6,7 +6,7 @@ messages. Internally, they are converted or wrapped in models starting with
 """
 
 from abc import ABC
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from enum import StrEnum
 from typing import Annotated, Any, Literal, Self, override
 
@@ -42,6 +42,17 @@ type DatetimeMillis = Annotated[
 ]
 """Type for timestamps, which are represented in Kafka in milliseconds."""
 
+type TimedeltaMillis = Annotated[
+    timedelta,
+    BeforeValidator(
+        lambda t: (
+            timedelta(milliseconds=t) if isinstance(t, int | float) else t
+        )
+    ),
+    PlainSerializer(lambda t: t // timedelta(milliseconds=1), return_type=int),
+]
+"""Type for durations, which are represented in Kafka in milliseconds."""
+
 __all__ = [
     "DependentTableUpload",
     "DirectorTableUpload",
@@ -60,6 +71,7 @@ __all__ = [
     "JobRun",
     "JobStatus",
     "JobTableUpload",
+    "JobTimings",
     "ReplicatedTableUpload",
     "UploadTableBase",
     "UploadTablePartitionType",
@@ -627,6 +639,16 @@ class JobResultInfo(BaseModel):
         ),
     ]
 
+    total_bytes: Annotated[
+        int | None,
+        Field(
+            title="Result size",
+            description=("Size of the result file in bytes"),
+            serialization_alias="totalBytes",
+            validation_alias="totalBytes",
+        ),
+    ] = None
+
     result_location: Annotated[
         str | None,
         Field(
@@ -638,6 +660,34 @@ class JobResultInfo(BaseModel):
     ] = None
 
     format: Annotated[JobResultFormat, Field(title="Format of result")]
+
+
+class JobTimings(BaseModel):
+    """User-facing timings for a completed query."""
+
+    model_config = ConfigDict(serialize_by_alias=True, validate_by_name=True)
+
+    query_execution: Annotated[
+        TimedeltaMillis,
+        Field(
+            title="Query execution time",
+            description="How long it took the backend to execute the query",
+            serialization_alias="queryExecutionMs",
+            validation_alias="queryExecutionMs",
+        ),
+    ]
+
+    result_preparation: Annotated[
+        TimedeltaMillis,
+        Field(
+            title="Result preparation time",
+            description=(
+                "Time spent retrieving, encoding, and uploading the results"
+            ),
+            serialization_alias="resultPreparationMs",
+            validation_alias="resultPreparationMs",
+        ),
+    ]
 
 
 class JobErrorCode(StrEnum):
@@ -772,6 +822,14 @@ class JobStatus(BaseModel):
             description="Result of the job if it has completed",
             serialization_alias="resultInfo",
             validation_alias="resultInfo",
+        ),
+    ] = None
+
+    timings: Annotated[
+        JobTimings | None,
+        Field(
+            title="Query timings",
+            description="Timings for the query",
         ),
     ] = None
 

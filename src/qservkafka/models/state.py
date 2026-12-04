@@ -8,7 +8,14 @@ from safir.datetime import format_datetime_for_logging
 from vo_models.uws.types import ExecutionPhase
 
 from ..events import BigQuerySuccessEvent, QservSuccessEvent
-from .kafka import JobError, JobQueryInfo, JobResultInfo, JobRun, JobStatus
+from .kafka import (
+    JobError,
+    JobQueryInfo,
+    JobResultInfo,
+    JobRun,
+    JobStatus,
+    JobTimings,
+)
 from .query import AsyncQueryPhase, QueryStatus
 from .votable import UploadStats
 
@@ -165,9 +172,11 @@ class RunningQuery(StartedQuery):
             query_info=self.to_job_query_info(finished=True),
             result_info=JobResultInfo(
                 total_rows=stats.rows,
+                total_bytes=stats.total_bytes,
                 result_location=self.job.result_location,
                 format=self.job.result_format.format,
             ),
+            timings=self.to_job_timings(stats),
             metadata=self.job.to_job_metadata(),
         )
 
@@ -189,6 +198,25 @@ class RunningQuery(StartedQuery):
             start_time=self.start,
             progress=self.status.progress,
             end_time=datetime.now(tz=UTC) if finished else None,
+        )
+
+    def to_job_timings(self, stats: UploadStats) -> JobTimings:
+        """Build the user-facing timings for a completed query.
+
+        Parameters
+        ----------
+        stats
+            Statistics from the uploaded results.
+
+        Returns
+        -------
+        JobTimings
+            Query execution and result preparation times.
+        """
+        now = datetime.now(tz=UTC)
+        return JobTimings(
+            query_execution=self._backend_reported_elapsed(now),
+            result_preparation=stats.elapsed,
         )
 
     def to_job_status(
@@ -234,7 +262,6 @@ class RunningQuery(StartedQuery):
             backend_rate = backend_size / backend_elapsed_sec
         else:
             backend_rate = None
-        reported_end = self.status.last_update or completed
         elapsed = now - (self.queued or self.start)
         return event_class(
             job_id=self.job.job_id,
@@ -251,7 +278,7 @@ class RunningQuery(StartedQuery):
             rate=stats.data_bytes / elapsed.total_seconds(),
             result_rate=stats.data_bytes / stats.elapsed.total_seconds(),
             upload_tables=len(self.job.upload_tables),
-            backend_reported_elapsed=reported_end - self.status.query_begin,
+            backend_reported_elapsed=self._backend_reported_elapsed(now),
             backend_size=backend_size,
             backend_rate=backend_rate,
             **self.status.to_success_event_fields(),
@@ -262,3 +289,20 @@ class RunningQuery(StartedQuery):
         result = super().to_logging_context()
         result.update(self.status.to_logging_context())
         return result
+
+    def _backend_reported_elapsed(self, now: datetime) -> timedelta:
+        """Time the backend reported spending on the query.
+
+        Parameters
+        ----------
+        now
+            Current time, used if the query has not been seen to complete.
+
+        Returns
+        -------
+        timedelta
+            Time from the backend starting the query to its last status
+            update.
+        """
+        reported_end = self.status.last_update or self.completed or now
+        return reported_end - self.status.query_begin

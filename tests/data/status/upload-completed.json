@@ -18,8 +18,13 @@
       "type": "VOTable"
     },
     "resultLocation": "https://gcs.example.com/upload",
+    "totalBytes": "<ANY>",
     "totalRows": 2
   },
   "status": "COMPLETED",
-  "timestamp": "<ANY>"
+  "timestamp": "<ANY>",
+  "timings": {
+    "queryExecutionMs": "<ANY>",
+    "resultPreparationMs": "<ANY>"
+  }
 }
