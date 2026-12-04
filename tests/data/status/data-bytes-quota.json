@@ -13,5 +13,6 @@
   "queryInfo": null,
   "resultInfo": null,
   "status": "ERROR",
-  "timestamp": "<ANY>"
+  "timestamp": "<ANY>",
+  "timings": null
 }
