@@ -18,6 +18,7 @@ from qservkafka.models.kafka import (
     JobResultType,
     JobRun,
     JobStatus,
+    JobTimings,
     ReplicatedTableUpload,
 )
 from qservkafka.models.progress import ChunkProgress
@@ -85,11 +86,16 @@ def test_job_status() -> None:
         ),
         result_info=JobResultInfo(
             total_rows=1000,
+            total_bytes=52428800,
             result_location="https://results.example.com/1",
             format=JobResultFormat(
                 type=JobResultType.VOTable,
                 serialization=JobResultSerialization.BINARY2,
             ),
+        ),
+        timings=JobTimings(
+            query_execution=timedelta(seconds=6),
+            result_preparation=timedelta(seconds=2),
         ),
         metadata=JobMetadata(
             query="SELECT TOP 10 * FROM table", database="dp1"
@@ -110,11 +116,19 @@ def test_job_status() -> None:
         },
         "resultInfo": {
             "totalRows": 1000,
+            "totalBytes": 52428800,
             "resultLocation": "https://results.example.com/1",
             "format": {"type": "VOTable", "serialization": "BINARY2"},
         },
+        "timings": {
+            "queryExecutionMs": 6000,
+            "resultPreparationMs": 2000,
+        },
         "metadata": {"query": "SELECT TOP 10 * FROM table", "database": "dp1"},
     }
+
+    seen = JobStatus.model_validate(status.model_dump(mode="json"))
+    assert seen.timings == status.timings
 
     # Failure with error.
     status = JobStatus(

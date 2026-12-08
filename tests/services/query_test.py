@@ -20,7 +20,7 @@ from safir.testing.slack import MockSlackWebhook
 
 from qservkafka.config import config
 from qservkafka.factory import Factory
-from qservkafka.models.kafka import JobCancel, JobRun
+from qservkafka.models.kafka import JobCancel, JobRun, JobStatus
 from qservkafka.models.query import BigQueryQueryStatus
 from qservkafka.models.state import Query
 from qservkafka.services.query import QueryService
@@ -42,7 +42,7 @@ async def assert_query_successful(
     job: JobRun,
     status: str,
     execution_id: str | None = None,
-) -> None:
+) -> JobStatus:
     """Run a query to completion with immediate results.
 
     Parameters
@@ -61,6 +61,11 @@ async def assert_query_successful(
         Path to status to expect.
     execution_id
         Expected execution ID for the job status.
+
+    Returns
+    -------
+    JobStatus
+        Final status message for the job.
     """
     if mock_qserv:
         mock_qserv.set_immediate_success(job)
@@ -73,6 +78,7 @@ async def assert_query_successful(
     assert result.query_info
     assert_approximately_now(result.query_info.start_time)
     assert_approximately_now(result.query_info.end_time)
+    return result
 
 
 @pytest.mark.asyncio
@@ -124,7 +130,7 @@ async def test_immediate(
     state_store = factory.create_query_state_store()
 
     start = datetime.now(tz=UTC)
-    await assert_query_successful(
+    result = await assert_query_successful(
         data=data,
         factory=factory,
         query_service=query_service,
@@ -154,6 +160,15 @@ async def test_immediate(
     # These time fields shouldn't include the Kafka delay.
     for field in ("qserv_elapsed", "result_elapsed", "submit_elapsed"):
         assert timedelta(seconds=0) <= getattr(event, field) <= elapsed
+
+    assert result.timings
+    tolerance = timedelta(milliseconds=1)
+    query_execution = result.timings.query_execution
+    assert abs(query_execution - event.qserv_elapsed) <= tolerance
+    result_preparation = result.timings.result_preparation
+    assert abs(result_preparation - event.result_elapsed) <= tolerance
+    assert result.result_info
+    assert result.result_info.total_bytes == event.result_size
 
     # Check the calculated rates.
     assert event.rate == event.encoded_size / event.elapsed.total_seconds()
