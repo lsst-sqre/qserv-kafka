@@ -87,7 +87,7 @@ async def test_leak(
     app: FastAPI,
     kafka_manager: KafkaTestManager,
     mock_qserv: MockQserv,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test for memory leaks in a full end-to-end Kafka flow."""
@@ -126,14 +126,19 @@ async def test_leak(
         # collection, and then stop tracing memory and gather usage.
         del arq_workers
         mock_qserv.reset()
-        respx_mock.reset()
+        httpx2_mock.reset()
         gc.collect()
         end_usage = tracemalloc.get_traced_memory()[0]
 
         # In practice memory usage change is never zero because Python and its
         # libraries aggressively cache a lot of objects. Fail only if more
-        # than 320KiB was leaked.
-        limit = 320_000
+        # than 380KB was leaked.
+        #
+        # About 58KB of this is the HTTPX2 cache of parsed URLs, which is
+        # limited to 128 entries and is full by the end of this test. Measured
+        # usage is 305-337KB after 100 jobs and 326KB after 200 jobs, so it
+        # does not grow in proportion to the number of jobs.
+        limit = 380_000
         if end_usage - start_usage >= limit:
             snapshot = tracemalloc.take_snapshot()
             top_stats = snapshot.statistics("lineno")

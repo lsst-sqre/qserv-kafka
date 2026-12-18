@@ -459,6 +459,28 @@ wheels = [
 ]
 
 [[package]]
+name = "cloud-sql-python-connector"
+version = "1.24.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "cryptography" },
+    { name = "dnspython" },
+    { name = "google-auth" },
+    { name = "google-cloud-sql" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ce/95/b7301651177d946aff48742a539a0cc050904e7c7f644c0d9967e39131cd/cloud_sql_python_connector-1.24.2.tar.gz", hash = "sha256:afb90dde1520502425da7f9c974851f0da81f6b4e562733951a2d7a17dc859b4", size = 74171, upload-time = "2026-12-03T00:30:51.764Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/3c/13b7a27d15ab80e5fecb5c0aa99e876e898f325180a7689161961033e9ff/cloud_sql_python_connector-1.24.2-py3-none-any.whl", hash = "sha256:b3afae82e27ba8fb23b8e3624668865303c39fc99d43bf605a8f7673ca94664a", size = 72376, upload-time = "2026-12-03T00:30:50.577Z" },
+]
+
+[package.optional-dependencies]
+asyncpg = [
+    { name = "asyncpg" },
+]
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -646,6 +668,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/68/bc/d36966de7304047a1001a7559fbf266c464bb5d8cc85464536ef8c9bcc32/distlib-0.4.4.tar.gz", hash = "sha256:ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d", size = 621304, upload-time = "2026-10-16T13:56:34.203Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c1/2b/238f02a4927fa2e27aa995371d240a468b52e42eae44a678434aff736b38/distlib-0.4.4-py2.py3-none-any.whl", hash = "sha256:cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638", size = 472099, upload-time = "2026-10-16T13:56:32.053Z" },
+]
+
+[[package]]
+name = "dnspython"
+version = "2.9.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz", hash = "sha256:8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9", size = 455484, upload-time = "2026-11-03T23:56:53.601Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl", hash = "sha256:af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8", size = 360455, upload-time = "2026-11-03T23:56:52.088Z" },
 ]
 
 [[package]]
@@ -866,6 +897,22 @@ wheels = [
 ]
 
 [[package]]
+name = "google-cloud-sql"
+version = "0.1.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "google-api-core", extra = ["grpc"] },
+    { name = "google-auth" },
+    { name = "grpcio" },
+    { name = "proto-plus" },
+    { name = "protobuf" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b2/00/ff949f8a9b063b2010127d7619f581003528ac90551b0cfe4bd4f4a7cb89/google_cloud_sql-0.1.6.tar.gz", hash = "sha256:5d8b9f8ea7e6eda5dc94b7e2a81e42f4d15c7374de42a809d65d6dba4956e788", size = 1299267, upload-time = "2026-12-10T18:43:53.426Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/22/4b/caf89b74fbbe42ffb7522d08e0a85ddf65ffbd8616a3215fa94903688801/google_cloud_sql-0.1.6-py3-none-any.whl", hash = "sha256:1afc170f817e69a1e30a32a00acb94fceed41a12c3f0f5b194456e8750aa8307", size = 1289209, upload-time = "2026-12-10T18:43:36.325Z" },
+]
+
+[[package]]
 name = "google-cloud-storage"
 version = "3.17.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1041,6 +1088,19 @@ wheels = [
 ]
 
 [[package]]
+name = "httpcore2"
+version = "2.18.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "h11" },
+    { name = "truststore" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz", hash = "sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e", size = 72736, upload-time = "2026-12-07T12:51:55.224Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl", hash = "sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252", size = 87299, upload-time = "2026-12-07T12:51:52.188Z" },
+]
+
+[[package]]
 name = "httptools"
 version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1087,6 +1147,31 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz", hash = "sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc", size = 141406, upload-time = "2024-12-06T15:37:23.222Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl", hash = "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad", size = 73517, upload-time = "2024-12-06T15:37:21.509Z" },
+]
+
+[[package]]
+name = "httpx2"
+version = "2.18.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "anyio", marker = "sys_platform != 'emscripten'" },
+    { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
+    { name = "httpx2-jsfetch", marker = "sys_platform == 'emscripten'" },
+    { name = "idna" },
+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz", hash = "sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6", size = 106142, upload-time = "2026-12-07T12:51:56.39Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ec/bc/be583006efe6a5bd50d64d3bbbea90d2bd42a5541868eda4d13359e17d18/httpx2-2.18.1-py3-none-any.whl", hash = "sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372", size = 99428, upload-time = "2026-12-07T12:51:53.786Z" },
+]
+
+[[package]]
+name = "httpx2-jsfetch"
+version = "1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cd/c4/0e5636363151a2a1795e0a77617168b9ca438e1748ec05fc9b5687f93d64/httpx2_jsfetch-1.0.tar.gz", hash = "sha256:70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60", size = 6872, upload-time = "2026-08-07T00:13:07.492Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9b/43/832f631d32e4f1211caa2ba368317739fe71f0b8530e4c9d15dc454bac2a/httpx2_jsfetch-1.0-py3-none-any.whl", hash = "sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32", size = 6382, upload-time = "2026-08-07T00:13:06.567Z" },
 ]
 
 [[package]]
@@ -1892,6 +1977,18 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest-httpx2"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "respx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/43/d1/70e7edb50679ddd34ba5e13ac1d6e1223bc4e24d0a5fc30587f8fbe884c4/pytest_httpx2-1.0.0.tar.gz", hash = "sha256:d897a14c1341d3f3014e9432c16fed366598aba06a2ba9c08460a51799cb7128", size = 2882, upload-time = "2026-05-20T08:26:41.442Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/54/e1/5e38e8de42fba9667846a43113469c7481d01db4b6511e42645385bace8f/pytest_httpx2-1.0.0-py3-none-any.whl", hash = "sha256:467dc7f6946854ffc20e1678703266b093037d8f3fb9f1fb523a2c432c64cff0", size = 4504, upload-time = "2026-05-20T08:26:40.219Z" },
+]
+
+[[package]]
 name = "pytest-sugar"
 version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2015,7 +2112,7 @@ dependencies = [
     { name = "google-cloud-bigquery" },
     { name = "google-cloud-bigquery-storage" },
     { name = "google-cloud-storage" },
-    { name = "httpx" },
+    { name = "httpx2" },
     { name = "humanize" },
     { name = "limits", extra = ["async-redis"] },
     { name = "memray" },
@@ -2037,10 +2134,12 @@ dev = [
     { name = "aioresponses" },
     { name = "asgi-lifespan" },
     { name = "coverage" },
+    { name = "httpx" },
     { name = "multipart" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
+    { name = "pytest-httpx2" },
     { name = "pytest-sugar" },
     { name = "pytest-timeout" },
     { name = "respx" },
@@ -2075,7 +2174,7 @@ requires-dist = [
     { name = "google-cloud-bigquery", specifier = ">=3.25.0" },
     { name = "google-cloud-bigquery-storage", specifier = ">=2.27" },
     { name = "google-cloud-storage", specifier = ">=3" },
-    { name = "httpx", specifier = ">=0.27" },
+    { name = "httpx2", specifier = ">=2" },
     { name = "humanize", specifier = ">=4.15.0" },
     { name = "limits", extras = ["async-redis"], specifier = ">=5" },
     { name = "memray", specifier = ">=1.17" },
@@ -2083,9 +2182,9 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.11" },
     { name = "pydantic-settings", specifier = ">=2.8" },
     { name = "redis", specifier = ">=5" },
-    { name = "rubin-gafaelfawr", specifier = ">=16.2" },
-    { name = "rubin-repertoire", specifier = ">=0.6" },
-    { name = "safir", extras = ["arq", "db", "kafka", "redis"], specifier = ">=14.1.2" },
+    { name = "rubin-gafaelfawr", specifier = ">=17.1" },
+    { name = "rubin-repertoire", specifier = ">=4" },
+    { name = "safir", extras = ["arq", "db", "kafka", "redis"], specifier = ">=16" },
     { name = "structlog", specifier = ">24" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.34" },
     { name = "vo-models", specifier = ">=0.4" },
@@ -2097,15 +2196,17 @@ dev = [
     { name = "aioresponses" },
     { name = "asgi-lifespan" },
     { name = "coverage", extras = ["toml"] },
+    { name = "httpx" },
     { name = "multipart" },
     { name = "pytest", specifier = "!=9.1.0" },
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
+    { name = "pytest-httpx2", specifier = ">=1" },
     { name = "pytest-sugar" },
     { name = "pytest-timeout" },
     { name = "respx" },
     { name = "rubin-repertoire" },
-    { name = "safir", extras = ["testcontainers"], specifier = ">=11" },
+    { name = "safir", extras = ["testcontainers"], specifier = ">=16" },
     { name = "scriv", extras = ["toml"] },
     { name = "testcontainers", extras = ["mysql", "redis"] },
     { name = "uv" },
@@ -2229,39 +2330,41 @@ wheels = [
 
 [[package]]
 name = "rubin-gafaelfawr"
-version = "16.2.0"
+version = "17.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cachetools" },
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "httpx2" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "rubin-repertoire" },
     { name = "safir" },
     { name = "structlog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/cc/c1/77c9af5bba7bec6e28d9dff6188a36a8e55ed42e82b4fe9f1b714a783b7e/rubin_gafaelfawr-16.2.0.tar.gz", hash = "sha256:63025f1820e98734c453e025b87e84ffa3edb8cd347d0313b143acfe2db92532", size = 89091, upload-time = "2026-12-02T21:48:08.494Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/54/60fbdfcb0e1ea63aa7d753e8951c57a613bfd0889af873731758f314f296/rubin_gafaelfawr-17.1.0.tar.gz", hash = "sha256:e341d81ca14a346020816fbcbff306eaf0ebe3996db55b5148c9e2782ae08583", size = 95325, upload-time = "2026-12-12T00:54:55.856Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ad/6b/aacdaa667973cb88672460ba40c2cf284a6afc889da454cce75ee63cb35b/rubin_gafaelfawr-16.2.0-py3-none-any.whl", hash = "sha256:cda49c7744db5b2bb1184a1222545fff382a0539451d8aa0bffa30a180dac3c5", size = 14579, upload-time = "2026-12-02T21:48:07.493Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/08/8074153b5d046f2d4e7f44df1ddfb222f56c6bb87e3fe3e4c0a5f10913ed/rubin_gafaelfawr-17.1.0-py3-none-any.whl", hash = "sha256:e6e7a85f9ca53b60720ef55720a1a8fb0a63e9eab201e5023fa6bdc0bfce9a02", size = 14725, upload-time = "2026-12-12T00:54:54.645Z" },
 ]
 
 [[package]]
 name = "rubin-repertoire"
-version = "3.1.0"
+version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "httpx2" },
     { name = "jinja2" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "safir" },
     { name = "structlog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c0/8a/50a56f668b8327b88cd7424eb5fb643ee898eb6faf3b46a3aa2cecd0eb27/rubin_repertoire-3.1.0.tar.gz", hash = "sha256:ccebcde69f66fc093010387a03d0a8132b139bdeca09c05901e39c90f9290f4c", size = 22886, upload-time = "2026-10-21T00:21:48.624Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/99/ae/d1328667d0cf7e1c59436f720c0d9a45318db8682d7e50795387332acbd7/rubin_repertoire-4.0.0.tar.gz", hash = "sha256:6cb0fbc4cd1d21d8bcad75e575f8310a741bae4d2affd1e856294a74c1d86896", size = 23149, upload-time = "2026-12-07T21:55:13.098Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e4/00/ce670600f5151d0c32f1171f745ccd9381c8b2ff397086b461feb37b4668/rubin_repertoire-3.1.0-py3-none-any.whl", hash = "sha256:17cb15610ec0aa9e7ee3e652ecf6443e940cd0ef52f101bc21169f64c2bc2a8a", size = 25659, upload-time = "2026-10-21T00:21:47.716Z" },
+    { url = "https://files.pythonhosted.org/packages/3e/7f/4a6ab7e086f73a766ecdeeabd472198f49a29ccacfcbd1d558257ed44766/rubin_repertoire-4.0.0-py3-none-any.whl", hash = "sha256:b862e31c999d19841e34e935897fdf3a8f262e496b0fe4b162b9d0e4cd1a4b80", size = 25644, upload-time = "2026-12-07T21:55:12.327Z" },
 ]
 
 [[package]]
@@ -2291,7 +2394,7 @@ wheels = [
 
 [[package]]
 name = "safir"
-version = "15.2.3"
+version = "16.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -2299,17 +2402,19 @@ dependencies = [
     { name = "fastapi" },
     { name = "gidgethub" },
     { name = "httpx" },
+    { name = "httpx2" },
     { name = "pydantic" },
     { name = "pydantic-core" },
     { name = "pydantic-settings" },
+    { name = "pyyaml" },
     { name = "safir-logging" },
     { name = "sentry-sdk" },
     { name = "starlette" },
     { name = "structlog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/51/9a/41d9a6f582a3e7be057bbe4bde3a05c003273ad2e6f0ba96b868455bc631/safir-15.2.3.tar.gz", hash = "sha256:78b571af775e66d3f0bb0a03db7dfd6d902a2bf02103942bc8623fe071469de6", size = 642145, upload-time = "2026-10-26T23:25:20.034Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/df/9be1933ea6722570cd7fd268ce22d354d91fb89d73f9335eca7213bdbe82/safir-16.0.0.tar.gz", hash = "sha256:0680b4cd49b6f6859765a096df3943263f61a7f84af86e08327935d5243902aa", size = 668943, upload-time = "2026-12-07T20:21:33.629Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/54/5d/578f8ff23b011aeac1361d5c6812f1f610ebf89a5f463056e93b3b076c6c/safir-15.2.3-py3-none-any.whl", hash = "sha256:80dc89da44e4d9e03109f7b3b7246058183b2699e53a17ff3610a0f91c0405f5", size = 181759, upload-time = "2026-10-26T23:25:16.515Z" },
+    { url = "https://files.pythonhosted.org/packages/49/c5/7452b79de2824a091beaed479b712f0f0289ea9fdeff6bf434ac2f20cbcc/safir-16.0.0-py3-none-any.whl", hash = "sha256:bc67e6b2cde26ad6afdc2fa43f9584325669942dadf85e69ea893ec5e480cef1", size = 190015, upload-time = "2026-12-07T20:21:30.169Z" },
 ]
 
 [package.optional-dependencies]
@@ -2319,6 +2424,7 @@ arq = [
 db = [
     { name = "alembic", extra = ["tz"] },
     { name = "asyncpg" },
+    { name = "cloud-sql-python-connector", extra = ["asyncpg"] },
     { name = "sqlalchemy", extra = ["asyncio"] },
 ]
 kafka = [
@@ -2351,14 +2457,14 @@ wheels = [
 
 [[package]]
 name = "safir-logging"
-version = "15.2.3"
+version = "16.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "structlog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/10/6a/bb28bad5e1212b580060c5535b89f104e3f743ddc432e5dedeefa2baacd1/safir_logging-15.2.3.tar.gz", hash = "sha256:4e8af7a04cd4ae9f3a708881a34967c9e9c4cf33955704829146eca697f34b34", size = 8936, upload-time = "2026-10-26T23:25:21.639Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7b/7b/f3f2fd38521cd9fb4e60e0d1a88120e0c5d7773a7d87cc0aa61b6757a692/safir_logging-16.0.0.tar.gz", hash = "sha256:e3a7fff2539cc7df1153395b638fe3d203c6ddef89fa7fb806627ee2a6897f10", size = 8958, upload-time = "2026-12-07T20:21:35.164Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/c0/1b9016744b9142c431779b8c95d23e41fd020e4b7f5517bf60472217c9b4/safir_logging-15.2.3-py3-none-any.whl", hash = "sha256:e63cc3fc6650974dd7e9e2f1d728b18b49b5be584f009c0ce9bd2d0b20a31fb1", size = 10390, upload-time = "2026-10-26T23:25:18.695Z" },
+    { url = "https://files.pythonhosted.org/packages/22/59/b103e9c79744468df03bebae4dac7cd2a20db1d54510ef1a1d6f711be855/safir_logging-16.0.0-py3-none-any.whl", hash = "sha256:1502bafc69b2acdf56c6616cc5c4c7c880e3a2d113f685bc487b3842bd9ecf8f", size = 10394, upload-time = "2026-12-07T20:21:32.18Z" },
 ]
 
 [[package]]
@@ -2539,6 +2645,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f3/05/9ecd4bec41cc7446199ba5864feefba0924b66ba23e1e639cbccd542ccce/tibs-2.0.2-cp311-abi3-win32.whl", hash = "sha256:45e2ffd1feb36b5f63ec6c784ef5f12d5881e323ca7aaaffb7b50af3a0cb47b3", size = 810272, upload-time = "2026-10-06T15:10:27.514Z" },
     { url = "https://files.pythonhosted.org/packages/13/3a/a4a3217353ae9bcaf9f1f4c5397f5d16b21278149dbb49f2bfa2151c2060/tibs-2.0.2-cp311-abi3-win_amd64.whl", hash = "sha256:6cb55b274a5ca4da5729b7c68a1aa6b865cd53169b6a458d7c7475f6e4b2f39e", size = 874219, upload-time = "2026-10-06T15:10:28.673Z" },
     { url = "https://files.pythonhosted.org/packages/cf/6e/729be252c41718140bc11428962f5bf22fb91aaac9ae91b72982bde3dbc9/tibs-2.0.2-cp311-abi3-win_arm64.whl", hash = "sha256:c75b4e33cd2a85bee535fa6f15ee50cd42d64126755b49b8b684d57273442242", size = 826741, upload-time = "2026-10-06T15:10:29.739Z" },
+]
+
+[[package]]
+name = "truststore"
+version = "0.10.5"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz", hash = "sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd", size = 28091, upload-time = "2026-10-12T22:27:31.808Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl", hash = "sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c", size = 19017, upload-time = "2026-10-12T22:27:30.377Z" },
 ]
 
 [[package]]

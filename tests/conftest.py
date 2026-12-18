@@ -14,7 +14,7 @@ from aioresponses import aioresponses
 from faststream.kafka import KafkaBroker, TestKafkaBroker
 from faststream_fastapi import FastStreamAPI
 from google.cloud import bigquery, bigquery_storage, storage
-from httpx import ASGITransport, AsyncClient
+from httpx2 import ASGITransport, AsyncClient
 from pydantic import MySQLDsn, RedisDsn, SecretStr
 from rubin.gafaelfawr import MockGafaelfawr, register_mock_gafaelfawr
 from rubin.repertoire import Discovery, register_mock_discovery
@@ -49,6 +49,13 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     )
 
 
+def pytest_collection_modifyitems(
+    config: pytest.Config, items: list[pytest.Item]
+) -> None:
+    for item in items:
+        item.add_marker(pytest.mark.httpx2(assert_all_called=False))
+
+
 @pytest.fixture
 def aioresponses_mock() -> Iterator[aioresponses]:
     with aioresponses() as mock:
@@ -77,7 +84,7 @@ async def app(
 
 @pytest_asyncio.fixture
 async def client(app: FastStreamAPI) -> AsyncGenerator[AsyncClient]:
-    """Return an ``httpx.AsyncClient`` configured to talk to the test app."""
+    """Return an ``httpx2.AsyncClient`` configured to talk to the test app."""
     async with AsyncClient(
         base_url="https://example.com/", transport=ASGITransport(app=app)
     ) as client:
@@ -252,20 +259,20 @@ def logger() -> BoundLogger:
 
 @pytest.fixture(autouse=True)
 def mock_discovery(
-    respx_mock: respx.Router, monkeypatch: pytest.MonkeyPatch
+    httpx2_mock: respx.Router, monkeypatch: pytest.MonkeyPatch
 ) -> Discovery:
     monkeypatch.setenv("REPERTOIRE_BASE_URL", "https://example.com/repertoire")
     path = Path(__file__).parent / "data" / "discovery.json"
-    return register_mock_discovery(respx_mock, path)
+    return register_mock_discovery(httpx2_mock, path)
 
 
 @pytest_asyncio.fixture(autouse=True)
 async def mock_gafaelfawr(
     mock_discovery: Discovery,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
     monkeypatch: pytest.MonkeyPatch,
 ) -> MockGafaelfawr:
-    mock = await register_mock_gafaelfawr(respx_mock)
+    mock = await register_mock_gafaelfawr(httpx2_mock)
     token = mock.create_token("qserv-kafka", scopes=["admin:userinfo"])
     monkeypatch.setattr(config, "gafaelfawr_token", SecretStr(token))
     return mock
@@ -275,7 +282,7 @@ async def mock_gafaelfawr(
 async def mock_qserv(
     *,
     data: QservKafkaData,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
     aioresponses_mock: aioresponses,
     engine: AsyncEngine,
     request: pytest.FixtureRequest,
@@ -303,7 +310,7 @@ async def mock_qserv(
         monkeypatch.setattr(config, "backend_retry_delay", delay)
     async with register_mock_qserv(
         data,
-        respx_mock,
+        httpx2_mock,
         aioresponses_mock,
         engine=engine,
         base_url=str(config.qserv_rest_url),
@@ -314,13 +321,13 @@ async def mock_qserv(
 
 @pytest.fixture
 def mock_slack(
-    monkeypatch: pytest.MonkeyPatch, respx_mock: respx.Router
+    monkeypatch: pytest.MonkeyPatch, httpx2_mock: respx.Router
 ) -> MockSlackWebhook:
     """Mock a Slack webhook."""
     webhook = SecretStr("https://slack.example.com/webhook")
     monkeypatch.setattr(config.slack, "enabled", True)
     monkeypatch.setattr(config.slack, "webhook", webhook)
-    return mock_slack_webhook(webhook.get_secret_value(), respx_mock)
+    return mock_slack_webhook(webhook.get_secret_value(), httpx2_mock)
 
 
 @pytest.fixture(scope="session")

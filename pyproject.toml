@@ -30,7 +30,7 @@ dependencies = [
     "google-cloud-bigquery>=3.25.0",
     "google-cloud-bigquery-storage>=2.27",
     "google-cloud-storage>=3",
-    "httpx>=0.27",
+    "httpx2>=2",
     "humanize>=4.15.0",
     "limits[async-redis]>=5",
     "memray>=1.17",
@@ -38,9 +38,9 @@ dependencies = [
     "pydantic>=2.11",
     "pydantic-settings>=2.8",
     "redis>=5",
-    "rubin-gafaelfawr>=16.2",
-    "rubin-repertoire>=0.6",
-    "safir[arq,db,kafka,redis]>=14.1.2",
+    "rubin-gafaelfawr>=17.1",
+    "rubin-repertoire>=4",
+    "safir[arq,db,kafka,redis]>=16",
     "structlog>24",
     "uvicorn[standard]>=0.34",
     "vo-models>=0.4",
@@ -63,15 +63,17 @@ dev = [
     "aioresponses",
     "asgi-lifespan",
     "coverage[toml]",
+    "httpx",
     "multipart",
     "pytest!=9.1.0",  # https://github.com/pytest-dev/pytest/issues/14591
     "pytest-asyncio",
     "pytest-cov",
+    "pytest-httpx2>=1",
     "pytest-sugar",
     "pytest-timeout",
     "respx",
     "rubin-repertoire",
-    "safir[testcontainers]>=11",
+    "safir[testcontainers]>=16",
     "scriv[toml]",
     "testcontainers[mysql,redis]",
     "uv",
@@ -141,6 +143,9 @@ init_typed = true
 [tool.pytest]
 asyncio_default_fixture_loop_scope = "function"
 asyncio_mode = "strict"
+markers = [
+    "httpx2: implemented by pytest-httpx2 but not registered correctly",
+]
 filterwarnings = [
     # dataclases-avroschema hasn't been fully updated for Python 3.14
     "ignore:.*'_UnionGenericAlias' is deprecated.*:DeprecationWarning",

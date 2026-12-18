@@ -6,7 +6,7 @@ from typing import Any, Self
 
 from arq.connections import RedisSettings
 from arq.constants import default_queue_name
-from httpx import USE_CLIENT_DEFAULT, BasicAuth
+from httpx2 import USE_CLIENT_DEFAULT, BasicAuth
 from pydantic import (
     BaseModel,
     Field,

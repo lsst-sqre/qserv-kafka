@@ -33,7 +33,7 @@ from google.cloud.bigquery import (
 )
 from google.cloud.storage import Blob
 from google.cloud.storage import Client as GCSClient
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from pydantic import ValidationError
 from safir.slack.webhook import SlackWebhookClient
 from structlog.stdlib import BoundLogger

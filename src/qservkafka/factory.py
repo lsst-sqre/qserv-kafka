@@ -10,7 +10,7 @@ from aiohttp import ClientSession, TCPConnector
 from faststream.kafka import KafkaBroker
 from faststream.kafka.publisher import DefaultPublisher
 from google.cloud import bigquery, bigquery_storage, storage
-from httpx import AsyncClient, Limits
+from httpx2 import AsyncClient, Limits
 from limits.aio.strategies import FixedWindowRateLimiter
 from limits.storage import storage_from_string
 from redis.asyncio import BlockingConnectionPool, Redis
@@ -406,7 +406,7 @@ class QservProcessContext(ProcessContext):
         qserv_http_client = AsyncClient(
             timeout=config.backend_api_timeout.total_seconds(),
             limits=Limits(max_connections=config.qserv_rest_max_connections),
-            verify=False,  # noqa: S501
+            verify=False,
         )
 
         # User table uploads have to be done with a separate aiohttp client
