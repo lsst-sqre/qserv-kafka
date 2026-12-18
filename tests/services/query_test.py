@@ -555,7 +555,7 @@ async def test_bytes_processed_quota(
     data: QservKafkaData,
     factory_bigquery: Factory,
     mock_gafaelfawr: MockGafaelfawr,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
 ) -> None:
     """Test handling of bytes processed quota."""
     job = data.read_pydantic(JobRun, "jobs/data")
@@ -568,7 +568,7 @@ async def test_bytes_processed_quota(
         if False:
             yield []  # type: ignore[unreachable]
 
-    respx_mock.put(str(job.result_url))
+    httpx2_mock.put(str(job.result_url))
     query_service = factory_bigquery.create_query_service()
     with (
         patch.object(BigQueryClient, "submit_query", return_value="id"),

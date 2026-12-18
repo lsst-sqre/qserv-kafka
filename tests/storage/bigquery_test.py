@@ -21,7 +21,7 @@ from google.cloud.bigquery import (
     TableReference,
 )
 from google.cloud.storage import Blob
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from pydantic import HttpUrl
 from structlog.stdlib import BoundLogger
 

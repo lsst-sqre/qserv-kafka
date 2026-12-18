@@ -862,7 +862,7 @@ async def register_mock_qserv(
         url = upload_table.source_url
         respx_mock.get(url).mock(side_effect=mock.get_upload_source)
         url = upload_table.schema_url
-        respx.mock.get(url).mock(side_effect=mock.get_upload_schema)
+        respx_mock.get(url).mock(side_effect=mock.get_upload_schema)
 
     bad_sql = "SELECT * FROM nonexistent"
     with patch.object(qserv, "_query_results_sql") as results_mock:

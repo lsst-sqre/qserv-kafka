@@ -1,6 +1,6 @@
 """Client for Gafaelfawr user information."""
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from rubin.gafaelfawr import (
     GafaelfawrClient,
     GafaelfawrError,

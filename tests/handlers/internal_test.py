@@ -1,7 +1,7 @@
 """Tests for the qservkafka.handlers.internal module and routes."""
 
 import pytest
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 
 from qservkafka.config import config
 

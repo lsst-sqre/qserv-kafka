@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import pyarrow as pa
 import pyarrow.parquet as pq
 from bitstring import BitArray
-from httpx import AsyncClient, HTTPError
+from httpx2 import AsyncClient, HTTPError
 from pydantic import HttpUrl
 from rubin.repertoire import DiscoveryClient
 from structlog.stdlib import BoundLogger
@@ -351,7 +351,7 @@ class Binary2Encoder(VOTableEncoder):
             binary.write(leftover)
         self._encoded_size += len(output)
 
-        # Technically, we're returning a bytearray, but httpx.AsyncClient
+        # Technically, we're returning a bytearray, but httpx2.AsyncClient
         # expects bytes. They function identically for its purposes (bytes is
         # a read-only bytearray), so tell the type system to ignore the
         # difference.

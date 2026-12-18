@@ -23,7 +23,7 @@ from aiohttp import (
     MultipartWriter,
     encode_basic_auth,
 )
-from httpx import AsyncClient, HTTPError, Response
+from httpx2 import AsyncClient, HTTPError, Response
 from pydantic import BaseModel, ValidationError
 from safir.database import datetime_from_db
 from safir.slack.blockkit import SlackWebException
